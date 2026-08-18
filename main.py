@@ -128,6 +128,28 @@ def search_prompt():
     print("\n검색 결과:")
     print_prompts(found)
 
+def show_detail():
+    print("\n=== 프롬프트 상세 보기 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    num = input("번호 입력: ").strip()
+    if not (num.isdigit() and 1 <= int(num) <= len(prompts)):
+        print("잘못된 번호입니다.")
+        return
+
+    p = prompts[int(num) - 1]
+    line = "-" * 30
+    print(f"\n{line}")
+    print(f"제목: {p['title']}")
+    print(f"카테고리: {p['category']}")
+    print(f"즐겨찾기: {'⭐' if p['favorite'] else '없음'}")
+    print(line)
+    print("내용:")
+    print(p["content"])
+    print(line)
+
 def main():
     while True:
         show_menu()
@@ -143,7 +165,9 @@ def main():
             show_by_category()
         elif choice == "4":
             search_prompt()
-        elif choice in ["5", "6", "7"]:
+        elif choice == "5":
+            show_detail()
+        elif choice in ["6", "7"]:
             print("(준비 중)")
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
