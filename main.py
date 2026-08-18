@@ -150,6 +150,26 @@ def show_detail():
     print(p["content"])
     print(line)
 
+def toggle_favorite():
+    print("\n=== 즐겨찾기 관리 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    print_prompts(prompts)
+    num = input("\n프롬프트 번호 입력: ").strip()
+    if not (num.isdigit() and 1 <= int(num) <= len(prompts)):
+        print("잘못된 번호입니다.")
+        return
+
+    p = prompts[int(num) - 1]
+    p["favorite"] = not p["favorite"]
+
+    if p["favorite"]:
+        print(f"\n'{p['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
+    else:
+        print(f"\n'{p['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
+
 def main():
     while True:
         show_menu()
@@ -167,7 +187,9 @@ def main():
             search_prompt()
         elif choice == "5":
             show_detail()
-        elif choice in ["6", "7"]:
+        elif choice == "6":
+            toggle_favorite()
+        elif choice == "7":
             print("(준비 중)")
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
