@@ -40,6 +40,42 @@ def show_menu():
     print("7. 즐겨찾기 목록")
     print("0. 종료")
 
+def input_required(label):
+    while True:
+        value = input(label).strip()
+        if value:
+            return value
+        print("값을 입력해주세요.")
+
+
+def select_category():
+    print("\n카테고리 선택:")
+    for i, name in enumerate(CATEGORIES, 1):
+        print(f"{i}) {name}")
+    print("0) 직접 입력")
+
+    while True:
+        choice = input("선택: ").strip()
+        if choice == "0":
+            return input_required("카테고리 입력: ")
+        if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+            return CATEGORIES[int(choice) - 1]
+        print("잘못된 번호입니다.")
+
+
+def add_prompt():
+    print("\n=== 프롬프트 추가 ===")
+    title = input_required("제목: ")
+    content = input_required("내용: ")
+    category = select_category()
+
+    prompts.append({
+        "title": title,
+        "content": content,
+        "category": category,
+        "favorite": False
+    })
+    print("\n프롬프트가 추가되었습니다!")
 
 def main():
     while True:
@@ -48,7 +84,9 @@ def main():
         if choice == "0":
             print("프로그램을 종료합니다.")
             break
-        elif choice in ["1", "2", "3", "4", "5", "6", "7"]:
+        elif choice == "1":
+            add_prompt()
+        elif choice in ["2", "3", "4", "5", "6", "7"]:
             print("(준비 중)")
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
