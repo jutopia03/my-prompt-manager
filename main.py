@@ -48,6 +48,9 @@ def show_menu():
     print("8. 프롬프트 수정")
     print("9. 프롬프트 삭제")
     print("10. 인기 프롬프트 (조회수 순)")
+    print("11. 파일로 저장")
+    print("12. 파일에서 불러오기")
+    print("13. Markdown 내보내기")
     print("0. 종료")
 
 def input_required(label):
@@ -326,6 +329,12 @@ def main():
             delete_prompt()
         elif choice == "10":
             show_top_viewed()
+        elif choice == "11":
+            save_data()
+        elif choice == "12":
+            load_data()
+        elif choice == "13":
+            export_markdown()
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
 
