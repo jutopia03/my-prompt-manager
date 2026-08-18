@@ -114,6 +114,20 @@ def show_by_category():
     print(f"\n[{category}] 카테고리 프롬프트:")
     print_prompts(found)
 
+def search_prompt():
+    print("\n=== 프롬프트 검색 ===")
+    keyword = input_required("검색어: ").lower()
+
+    found = [p for p in prompts
+             if keyword in p["title"].lower() or keyword in p["content"].lower()]
+
+    if not found:
+        print("\n검색 결과가 없습니다.")
+        return
+
+    print("\n검색 결과:")
+    print_prompts(found)
+
 def main():
     while True:
         show_menu()
@@ -127,7 +141,9 @@ def main():
             show_list()
         elif choice == "3":
             show_by_category()
-        elif choice in ["4", "5", "6", "7"]:
+        elif choice == "4":
+            search_prompt()
+        elif choice in ["5", "6", "7"]:
             print("(준비 중)")
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
