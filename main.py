@@ -1,5 +1,8 @@
+import json
+
 # 카테고리 상수
 CATEGORIES = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화", "기타"]
+DATA_FILE = "prompts.json"
 
 # 프롬프트 데이터 (프로그램 실행 중에만 유지)
 prompts = [
@@ -248,6 +251,26 @@ def show_favorites():
         return
 
     print_prompts(found)
+
+def save_data():
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(prompts, f, ensure_ascii=False, indent=2)
+        print(f"\n{DATA_FILE} 파일에 저장되었습니다. (총 {len(prompts)}개)")
+    except Exception as e:
+        print(f"\n저장 실패: {e}")
+
+
+def load_data():
+    global prompts
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            prompts = json.load(f)
+        print(f"\n{DATA_FILE} 파일을 불러왔습니다. (총 {len(prompts)}개)")
+    except FileNotFoundError:
+        print(f"\n{DATA_FILE} 파일이 없습니다. 기본 데이터를 사용합니다.")
+    except Exception as e:
+        print(f"\n불러오기 실패: {e}")
 
 def main():
     while True:
