@@ -272,6 +272,33 @@ def load_data():
     except Exception as e:
         print(f"\n불러오기 실패: {e}")
 
+def export_markdown():
+    print("\n=== Markdown 내보내기 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    used = []
+    for p in prompts:
+        if p["category"] not in used:
+            used.append(p["category"])
+
+    for category in used:
+        items = [p for p in prompts if p["category"] == category]
+        filename = f"prompts_{category.replace(' ', '_')}.md"
+
+        try:
+            with open(filename, "w", encoding="utf-8") as f:
+                f.write(f"# {category}\n\n")
+                for p in items:
+                    star = " ⭐" if p["favorite"] else ""
+                    f.write(f"## {p['title']}{star}\n\n")
+                    f.write(f"- 조회수: {p['views']}\n\n")
+                    f.write(f"```\n{p['content']}\n```\n\n")
+            print(f"{filename} 생성 완료 ({len(items)}개)")
+        except Exception as e:
+            print(f"{filename} 생성 실패: {e}")
+
 def main():
     while True:
         show_menu()
