@@ -303,6 +303,7 @@ def export_markdown():
             print(f"{filename} 생성 실패: {e}")
 
 def main():
+    load_data()
     while True:
         show_menu()
         choice = input("선택: ").strip()
