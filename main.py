@@ -45,7 +45,12 @@ def main():
     while True:
         show_menu()
         choice = input("선택: ").strip()
-        print(f"[{choice}]번을 선택했습니다.")
-
+        if choice == "0":
+            print("프로그램을 종료합니다.")
+            break
+        elif choice in ["1", "2", "3", "4", "5", "6", "7"]:
+            print("(준비 중)")
+        else:
+            print("잘못된 번호입니다. 다시 선택해주세요.")
 
 main()
