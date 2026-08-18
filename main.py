@@ -42,6 +42,9 @@ def show_menu():
     print("5. 프롬프트 상세 보기")
     print("6. 즐겨찾기 관리")
     print("7. 즐겨찾기 목록")
+    print("8. 프롬프트 수정")
+    print("9. 프롬프트 삭제")
+    print("10. 인기 프롬프트 (조회수 순)")
     print("0. 종료")
 
 def input_required(label):
@@ -267,6 +270,12 @@ def main():
             toggle_favorite()
         elif choice == "7":
             show_favorites()
+        elif choice == "8":
+            edit_prompt()
+        elif choice == "9":
+            delete_prompt()
+        elif choice == "10":
+            show_top_viewed()
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
 
