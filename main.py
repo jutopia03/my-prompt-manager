@@ -170,6 +170,16 @@ def toggle_favorite():
     else:
         print(f"\n'{p['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
 
+def show_favorites():
+    print("\n=== 즐겨찾기 목록 ===")
+    found = [p for p in prompts if p["favorite"]]
+
+    if not found:
+        print("즐겨찾기한 프롬프트가 없습니다.")
+        return
+
+    print_prompts(found)
+
 def main():
     while True:
         show_menu()
@@ -190,7 +200,7 @@ def main():
         elif choice == "6":
             toggle_favorite()
         elif choice == "7":
-            print("(준비 중)")
+            show_favorites()
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
 
