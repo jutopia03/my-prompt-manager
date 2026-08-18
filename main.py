@@ -185,6 +185,26 @@ def edit_prompt():
 
     print("\n프롬프트가 수정되었습니다!")
 
+def delete_prompt():
+    print("\n=== 프롬프트 삭제 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    print_prompts(prompts)
+    num = input("\n삭제할 번호 입력: ").strip()
+    if not (num.isdigit() and 1 <= int(num) <= len(prompts)):
+        print("잘못된 번호입니다.")
+        return
+
+    p = prompts[int(num) - 1]
+    if input(f"'{p['title']}'을(를) 삭제하시겠습니까? (y/n): ").strip().lower() != "y":
+        print("삭제를 취소했습니다.")
+        return
+
+    prompts.pop(int(num) - 1)
+    print("\n프롬프트가 삭제되었습니다.")
+
 def toggle_favorite():
     print("\n=== 즐겨찾기 관리 ===")
     if not prompts:
