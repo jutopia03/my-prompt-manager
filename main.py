@@ -157,6 +157,34 @@ def show_detail():
     print(p["content"])
     print(line)
 
+def edit_prompt():
+    print("\n=== 프롬프트 수정 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    print_prompts(prompts)
+    num = input("\n수정할 번호 입력: ").strip()
+    if not (num.isdigit() and 1 <= int(num) <= len(prompts)):
+        print("잘못된 번호입니다.")
+        return
+
+    p = prompts[int(num) - 1]
+    print("\n(빈 값으로 두면 기존 내용이 유지됩니다)")
+
+    title = input(f"제목 [{p['title']}]: ").strip()
+    if title:
+        p["title"] = title
+
+    content = input("내용 (수정하려면 입력): ").strip()
+    if content:
+        p["content"] = content
+
+    if input("카테고리를 변경하시겠습니까? (y/n): ").strip().lower() == "y":
+        p["category"] = select_category()
+
+    print("\n프롬프트가 수정되었습니다!")
+
 def toggle_favorite():
     print("\n=== 즐겨찾기 관리 ===")
     if not prompts:
