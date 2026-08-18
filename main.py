@@ -205,6 +205,17 @@ def delete_prompt():
     prompts.pop(int(num) - 1)
     print("\n프롬프트가 삭제되었습니다.")
 
+def show_top_viewed():
+    print("\n=== 인기 프롬프트 (조회수 순) ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+
+    ranked = sorted(prompts, key=lambda p: p["views"], reverse=True)
+    for i, p in enumerate(ranked[:5], 1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star} - 조회수 {p['views']}")
+
 def toggle_favorite():
     print("\n=== 즐겨찾기 관리 ===")
     if not prompts:
