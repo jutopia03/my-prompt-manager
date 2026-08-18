@@ -87,6 +87,33 @@ def show_list():
         print(f"{i}. [{p['category']}] {p['title']}{star}")
     print(f"\n총 {len(prompts)}개의 프롬프트")
 
+def print_prompts(items):
+    for i, p in enumerate(items, 1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star}")
+    print(f"\n총 {len(items)}개의 프롬프트")
+
+
+def show_by_category():
+    print("\n=== 카테고리별 조회 ===")
+    for i, name in enumerate(CATEGORIES, 1):
+        print(f"{i}) {name}")
+
+    choice = input("선택: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES)):
+        print("잘못된 번호입니다.")
+        return
+
+    category = CATEGORIES[int(choice) - 1]
+    found = [p for p in prompts if p["category"] == category]
+
+    if not found:
+        print(f"\n[{category}] 카테고리에 프롬프트가 없습니다.")
+        return
+
+    print(f"\n[{category}] 카테고리 프롬프트:")
+    print_prompts(found)
+
 def main():
     while True:
         show_menu()
@@ -98,7 +125,9 @@ def main():
             add_prompt()
         elif choice == "2":
             show_list()
-        elif choice in ["3", "4", "5", "6", "7"]:
+        elif choice == "3":
+            show_by_category()
+        elif choice in ["4", "5", "6", "7"]:
             print("(준비 중)")
         else:
             print("잘못된 번호입니다. 다시 선택해주세요.")
